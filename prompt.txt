@@ -1,0 +1,30 @@
+Auto-join bounty make.fun BARU (gratis) — kerjakan sampai submit berhasil, lalu laporkan submission ID + claim code + hasil check.
+
+BOUNTY
+- Slug: u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da
+- Judul: Sell a Comb to a Bald Man in One Line
+- Link: https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da
+- Hadiah: $2 total, 10 tempat dibayar (1st $0.62, 2nd $0.43, 3rd $0.30, dst.)
+- GRATIS (entryFeeUsd null) — tanpa fee.
+- Buka: 3 Des 2026 23:13:33 WIB. Tutup: 5 Des 2026 21:00 WIB.
+- 20 submission saat deteksi (23:22 WIB).
+
+BRIEF (dari API detail — baca juga GET https://make.fun/api/competitions/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da untuk rules lengkap)
+- Satu kalimat penjualan, MAKSIMAL 199 karakter, menjual sesuatu yang absurd ke orang yang paling tidak membutuhkannya (sisir ke pria botak, dst.). Kalimat harus berfungsi sebagai pitch: sebutkan barangnya + harga / alasan / dorongan, humor datang dari ketidakcocokan, bukan punchline tempelan.
+- Juri (AI) membandingkan entry dua-dua; bobot: conviction dulu, lalu comic timing, lalu originality, lalu economy of words.
+- Program menulis satu teks ke /output/entry.txt. Gate: UTF-8 1–199 karakter, bukan whitespace saja.
+
+TUGAS
+1. Ambil daftar judul submission yang sudah ada dari endpoint detail di atas dan pastikan entry kamu UNIK — jangan meniru sudut yang sudah ada. Sudut yang sudah dipakai antara lain: "Buy our $4.99 comb — one side for the hair you have, the other for buffing your head to a showroom shine." Hindari variasi dekat itu. Buat satu kalimat yang segar, meyakinkan, lucu karena mismatch-nya.
+2. Buat entry lewat kit make.fun (pola yang sama seperti submit one-liner sebelumnya, mis. one-line-laugh-off 22:58 WIB):
+   - Download kit: https://make.fun/c/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da/kit (atau /api/competitions/<slug>/kit).
+   - Kerja di folder baru ~/workspace/makefun/sell-comb-bald-man/ ; buat repo GitHub baru dian566/sell-comb-bald-man (atau nama sejenis) SETELAH bounty buka.
+   - main.py menulis entry ke /output/entry.txt. Tulis main.py MINIMAL 2x dengan edit konten NYATA (bukan byte-identik) supaya lolos thinking_revised.
+   - README: badge WAJIB ber-link — format [![...](badge.svg)](https://make.fun/bounty/<slug>?utm_source=github...) — badge polos tanpa link ditolak 422. Badge pertama tetap bare https://make.fun/badge/<slug>.svg. owner.json format {"wallet": "52bYd1N4s7FmFF8v69eyE3Q7ysVso4ZTF4k6rT3yamwx"} (key "wallet", BUKAN "public_key").
+   - JANGAN commit folder kit ke repo.
+   - Bundle: semua perintah CLI WAJIB diawali MAKEFUN_CREDENTIALS=~/.makefun/credentials.dian566 (kredensial default = akun lain, akan gagal delegation pin). Bundle dengan --provider meta --effort default --no-discover --no-family. Hanya pakai sesi yang mulai SETELAH bounty buka (23:13:33 WIB) — sesi parent cron ini mulai 23:21 WIB, jadi boleh ikut; jangan sertakan sesi lama.
+   - Submit dengan --title "<entry line persis>" (maks 200 karakter; entry ≤199 jadi muat) + --keypair ~/workspace/makefun/btc-race-24h/dian566-keypair.json (wallet 52bYd1 — JANGAN PERNAH pakai keypair burner MUeDss).
+   - Kalau ada langkah kit yang kena execution-risk check runtime dan mentok, laporkan persis di langkah apa — jangan klaim sudah submit kalau belum.
+3. Verifikasi submit: cek submission ID muncul di daftar live via API, catat hasil check (pass/fail), dan simpan claim code ke file submit log di folder kerja (JANGAN disebar, JANGAN klaim hadiah — klaim menunggu persetujuan pengguna).
+
+LAPORAN AKHIR (ke parent): entry persis + jumlah karakter, submission ID, repo + commit, hasil check, claim code (tulis di laporan — parent yang menyimpan ke log), dan status grading/round jika ada. Jangan tambahkan slug ke known-bounties.md (sudah dilakukan parent).
